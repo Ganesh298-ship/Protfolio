@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ganesh Konapalli — Python Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --bg2: #161616;
+    --bg3: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: #888580;
+    --accent: #c8f565;
+    --accent2: #a8e040;
+    --teal: #3dddb4;
+    --coral: #f0725a;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 2.5rem; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 5rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,245,101,0.1);
+    border: 0.5px solid rgba(200,245,101,0.3);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name span { color: var(--accent); }
+
+  .hero-role {
+    font-size: 1rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.22s ease;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0d0d;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 0.5px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.04); }
+
+  /* Hero card */
+  .hero-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .hero-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c8f565 0%, #3dddb4 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #0d0d0d;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-card-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-card-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .info-row {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .info-row .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .info-row .val { color: var(--text); font-weight: 400; }
+
+  .stat-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* BG decorations */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .blob1 { width: 500px; height: 500px; background: #c8f565; top: -100px; right: -100px; }
+  .blob2 { width: 400px; height: 400px; background: #3dddb4; bottom: 100px; left: -80px; }
+
+  /* ABOUT */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text { font-size: 0.95rem; color: #bbb8b3; line-height: 1.8; }
+  .about-text p { margin-bottom: 1rem; }
+
+  .about-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .about-card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.85rem;
+    padding: 0.6rem 0;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .contact-item:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 30px; height: 30px;
+    border-radius: var(--radius-sm);
+    background: rgba(200,245,101,0.08);
+    border: 0.5px solid rgba(200,245,101,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(200,245,101,0.25);
+    transform: translateY(-2px);
+  }
+
+  .skill-icon {
+    font-size: 22px;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .skill-cat {
+    font-size: 0.73rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .skill-bar-wrap {
+    margin-top: 0.75rem;
+    height: 3px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    border-radius: 100px;
+    background: var(--accent);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-card.green::before { background: var(--accent); }
+  .project-card.teal::before { background: var(--teal); }
+  .project-card.coral::before { background: var(--coral); }
+
+  .project-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .tag-green { background: rgba(200,245,101,0.1); color: var(--accent); border: 0.5px solid rgba(200,245,101,0.2); }
+  .tag-teal { background: rgba(61,221,180,0.1); color: var(--teal); border: 0.5px solid rgba(61,221,180,0.2); }
+  .tag-coral { background: rgba(240,114,90,0.1); color: var(--coral); border: 0.5px solid rgba(240,114,90,0.2); }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+  }
+
+  .project-desc { font-size: 0.85rem; color: #999693; line-height: 1.7; margin-bottom: 1.25rem; }
+
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tech-pill {
+    font-size: 0.7rem;
+    font-weight: 400;
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    background: var(--bg3);
+    border: 0.5px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* EXPERIENCE & EDUCATION */
+  .timeline { position: relative; margin-top: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px; top: 0; bottom: 0;
+    width: 0.5px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 0.5px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .tl-inner { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+  .tl-content {
+    background: var(--bg2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+  }
+
+  .tl-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem; gap: 1rem; }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .tl-date {
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: rgba(200,245,101,0.08);
+    border: 0.5px solid rgba(200,245,101,0.15);
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  .tl-org {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .tl-desc { font-size: 0.85rem; color: #999693; line-height: 1.7; }
+
+  /* EXP + EDU grid */
+  .exp-edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2.5rem 0;
+    text-align: center;
+  }
+
+  footer p { font-size: 0.8rem; color: var(--muted); }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* SECTION DIVIDER */
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 0;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.7s ease both; }
+  .hero-card { animation: fadeUp 0.7s 0.15s ease both; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-edu-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 0; }
+    .container { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GK</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">Available for opportunities</div>
+        <h1 class="hero-name">Ganesh<br /><span>Konapalli</span></h1>
+        <p class="hero-role">
+          Python Full Stack Developer &amp; AI Enthusiast — building intelligent<br />
+          backends, ML systems, and LLM-powered applications.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:ganeshkonapalli66@gmail.com" class="btn btn-primary">Hire Me →</a>
+          <a href="#projects" class="btn btn-outline">View Projects</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-avatar">GK</div>
+        <div class="hero-card-name">Ganesh Konapalli</div>
+        <div class="hero-card-sub">Python Full Stack Developer</div>
+
+        <div class="info-row"><span class="dot"></span><span>Location</span><span class="val">Hyderabad, Telangana, India</span></div>
+        <div class="info-row"><span class="dot"></span><span>Degree</span><span class="val">B.Tech — Artificial Intelligence</span></div>
+        <div class="info-row"><span class="dot"></span><span>College</span><span class="val">Narasaraopeta Engineering College</span></div>
+        <div class="info-row"><span class="dot"></span><span>Status</span><span class="val" style="color: var(--accent);">Open to Work</span></div>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">AI</div>
+            <div class="stat-label">Specialist</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2025</div>
+            <div class="stat-label">Graduate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Turning <span>Ideas</span> Into<br />Intelligent Solutions</h2>
+        <div class="about-text">
+          <p>I'm a Computer Science &amp; Engineering graduate (2025) from Narasaraopeta Engineering College with a deep passion for Python, AI/ML, and backend development.</p>
+          <p>I've worked on real-world projects spanning AI-based fertilizer optimization for agriculture, house rent price prediction using machine learning, and building full-stack e-commerce platforms from scratch.</p>
+          <p>Currently gaining hands-on experience at HayaMedha Labs in Hyderabad, and actively seeking roles in Python development, machine learning, or full-stack web engineering where I can contribute to innovative tech teams.</p>
+        </div>
+      </div>
+
+      <div id="contact">
+        <div class="about-card">
+          <div class="about-card-title">Contact Info</div>
+
+          <a href="tel:+917671967369" class="contact-item">
+            <div class="contact-icon">📞</div>
+            +91 76719 67369
+          </a>
+          <a href="mailto:ganeshkonapalli66@gmail.com" class="contact-item">
+            <div class="contact-icon">✉️</div>
+            ganeshkonapalli66@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/ganeshkonapalli-82309a284" target="_blank" class="contact-item">
+            <div class="contact-icon">💼</div>
+            linkedin.com/in/ganeshkonapalli
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            Hyderabad, Telangana, India
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Technical Skills</div>
+    <h2 class="section-title">My <span>Toolkit</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">🐍</span>
+        <div class="skill-name">Python</div>
+        <div class="skill-cat">Language</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-name">FastAPI</div>
+        <div class="skill-cat">Backend</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 82%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🗄️</span>
+        <div class="skill-name">MySQL</div>
+        <div class="skill-cat">Database</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-name">Machine Learning</div>
+        <div class="skill-cat">AI / ML</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 78%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🔗</span>
+        <div class="skill-name">LLM & RAG</div>
+        <div class="skill-cat">AI Applications</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 75%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🌐</span>
+        <div class="skill-name">HTML & CSS</div>
+        <div class="skill-cat">Frontend</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">📊</span>
+        <div class="skill-name">Data Analysis</div>
+        <div class="skill-cat">Analytics</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 72%"></div></div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🛠️</span>
+        <div class="skill-name">Full Stack Dev</div>
+        <div class="skill-cat">Web Development</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width: 77%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-label">Work</div>
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+
+    <div class="projects-grid">
+      <div class="project-card green">
+        <span class="project-tag tag-green">AI / Agriculture</span>
+        <div class="project-title">AI-Based Fertilizer Optimization</div>
+        <p class="project-desc">An intelligent system that recommends optimal fertilizer usage for crops using machine learning models trained on soil, weather, and crop data — helping farmers maximize yield sustainably.</p>
+        <div class="tech-stack">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Machine Learning</span>
+          <span class="tech-pill">Scikit-learn</span>
+          <span class="tech-pill">Pandas</span>
+        </div>
+      </div>
+
+      <div class="project-card teal">
+        <span class="project-tag tag-teal">ML / Prediction</span>
+        <div class="project-title">House Rent Price Prediction</div>
+        <p class="project-desc">A regression-based ML model that predicts house rental prices based on location, amenities, size, and historical data — enabling renters and landlords to make data-driven decisions.</p>
+        <div class="tech-stack">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Regression</span>
+          <span class="tech-pill">NumPy</span>
+          <span class="tech-pill">Data Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card coral">
+        <span class="project-tag tag-coral">Full Stack / E-Commerce</span>
+        <div class="project-title">E-Commerce Website</div>
+        <p class="project-desc">A custom-built e-commerce platform with product listings, cart functionality, and user authentication — developed end-to-end using Python backend and a responsive frontend.</p>
+        <div class="tech-stack">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">HTML / CSS</span>
+          <span class="tech-pill">MySQL</span>
+          <span class="tech-pill">FastAPI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE + EDUCATION -->
+<section id="experience" style="background: var(--bg2);">
+  <div class="container">
+    <div class="exp-edu-grid">
+      <!-- Experience -->
+      <div>
+        <div class="section-label">Experience</div>
+        <h2 class="section-title" style="font-size: 1.8rem;">Work <span>History</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="tl-inner"></div></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <div class="tl-title">Fresher Developer</div>
+                <div class="tl-date">Apr 2025 – Jun 2025</div>
+              </div>
+              <div class="tl-org">HayaMedha Labs · Hyderabad, Telangana</div>
+              <div class="tl-desc">Gaining hands-on experience in Python development and AI/ML workflows within a professional team environment, applying academic knowledge to real-world problem-solving.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <div class="section-label">Education</div>
+        <h2 class="section-title" style="font-size: 1.8rem;">Academic <span>Journey</span></h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="tl-inner"></div></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <div class="tl-title">B.Tech — Artificial Intelligence</div>
+                <div class="tl-date">2021 – 2025</div>
+              </div>
+              <div class="tl-org">Narasaraopeta Engineering College, Andhra Pradesh</div>
+              <div class="tl-desc">Focused on AI, machine learning, data structures, and backend systems. Built multiple real-world projects during the program.</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="tl-inner"></div></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <div class="tl-title">Intermediate — MPC</div>
+                <div class="tl-date">2019 – 2021</div>
+              </div>
+              <div class="tl-org">Sri Chaitanya Junior College, Narasaraopeta</div>
+              <div class="tl-desc">Mathematics, Physics &amp; Chemistry stream. Built a strong analytical foundation that supports problem-solving in engineering.</div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"><div class="tl-inner"></div></div>
+            <div class="tl-content">
+              <div class="tl-header">
+                <div class="tl-title">10th Class — Board of Secondary Education (AP)</div>
+                <div class="tl-date">2018 – 2019</div>
+              </div>
+              <div class="tl-org">SVR ZPH School, Komatinenivaaripalem</div>
+              <div class="tl-desc">Completed secondary education with distinction under Andhra Pradesh Board of Secondary Education.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p style="margin-bottom: 0.4rem;">
+      <span style="font-family: 'Syne', sans-serif; font-weight: 700; color: var(--text);">Ganesh Konapalli</span>
+      <span style="margin: 0 0.5rem; color: var(--border2);">·</span>
+      <a href="mailto:ganeshkonapalli66@gmail.com">ganeshkonapalli66@gmail.com</a>
+      <span style="margin: 0 0.5rem; color: var(--border2);">·</span>
+      <a href="https://www.linkedin.com/in/ganeshkonapalli-82309a284" target="_blank">LinkedIn</a>
+    </p>
+    <p style="margin-top: 0.5rem;">Python Full Stack Developer · AI Enthusiast · Open to Work</p>
+  </div>
+</footer>
+
+</body>
+</html>
